@@ -16,6 +16,17 @@
 -keep class androidx.media.** { *; }
 -keep class android.support.v4.media.** { *; }
 
+# Room (WorkManager dung noi bo: androidx.work.impl.WorkDatabase). Room tao
+# lop "<Database>_Impl" bang reflection (Class.forName + constructor khong
+# tham so). Tu AGP 9, R8 KHONG con tu giu constructor mac dinh khi chi co
+# "-keep class X" (rule kem theo cua ban Room ma WorkManager keo ve khong ghi
+# <init>), nen constructor cua WorkDatabase_Impl bi xoa -> app crash NGAY khi
+# mo, truoc ca khi Flutter chay ("Failed to create an instance of
+# androidx.work.impl.WorkDatabase" - do tren Sony 701SO, ban next-470; kiem
+# bytecode: WorkDatabase_Impl khong con <init>). Giu ro constructor.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
+
 # ML Kit Pose Detection (camera dem rep - GymTalk giai doan 5). Giu class
 # model/JNI de R8 khong xoa khi build release (isMinifyEnabled = true).
 -keep class com.google.mlkit.** { *; }
