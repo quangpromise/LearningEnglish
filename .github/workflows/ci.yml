@@ -15,9 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Ghim phien ban Flutter: truoc day chi dat 'channel: stable' nen CI tu
+      # lay ban moi nhat; 3.50.4 doi AGP >= 9.1.1 lam build hong (2026-12-24)
+      # du code khong doi. 3.47.6 la ban da build next-468/next-470. Nang
+      # Flutter = doi so nay o CA 3 workflow trong 1 PR rieng, co chu dich.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.6
 
       - name: Install dependencies
         run: flutter pub get
