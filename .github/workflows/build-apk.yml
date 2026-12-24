@@ -24,7 +24,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ghim image runner (khong dung ubuntu-latest): 2026-12 GitHub chuyen
+    # ubuntu-latest sang 26.04 voi JDK moi hon, javac tu choi bien dich plugin
+    # camera_android_camerax ('Cannot attach type annotations'). 24.04 la image
+    # da build next-468/next-470.
+    runs-on: ubuntu-24.04
     # CHI build & publish APK khi nguoi dung DA DONG Y - push binh thuong
     # (kem CI analyze/format/test) KHONG tu dong build APK nua. Claude chi
     # them "[build]" vao commit message khi nguoi dung yeu cau ro rang; nguoi
@@ -35,6 +39,13 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+
+      # JDK cho Gradle: dat ro 17 thay vi dung JDK mac dinh cua image (xem
+      # ghi chu o runs-on).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
 
       # Ghim phien ban Flutter: truoc day chi dat 'channel: stable' nen CI tu
       # lay ban moi nhat; 3.50.4 doi AGP >= 9.1.1 lam build hong (2026-12-24)

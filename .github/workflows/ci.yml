@@ -8,7 +8,11 @@ on:
 
 jobs:
   analyze-and-test:
-    runs-on: ubuntu-latest
+    # Ghim image runner (khong dung ubuntu-latest): 2026-12 GitHub chuyen
+    # ubuntu-latest sang 26.04 voi JDK moi hon, javac tu choi bien dich plugin
+    # camera_android_camerax ('Cannot attach type annotations'). 24.04 la image
+    # da build next-468/next-470.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: app
@@ -40,7 +44,7 @@ jobs:
   # nhung track khong chung minh duoc quyen dung thuong mai. Logic do chi co
   # gia tri khi no thuc su chay - nen cho chay o CI luon.
   song-pipeline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
